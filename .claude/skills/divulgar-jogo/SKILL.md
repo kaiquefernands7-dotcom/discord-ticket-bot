@@ -43,6 +43,15 @@ Chame o **insta-community-manager** em modo collab (perfil dos criadores, onde a
 1. **insta-analista**: `relatorio.md` na pasta da semana mais recente.
 2. Pergunte ao usuário se quer já gerar a próxima semana com base no relatório. Se sim, rode o modo `semana`.
 
+## Painel web (registro de atividades)
+A equipe tem um painel em https://claude.ai/artifact/SiwDzft7ayXLyxvhDAMKSK que mostra as entregas e os resultados.
+Sempre que um agente terminar uma entrega, registre-a com a ferramenta `ArtifactData` (carregue com ToolSearch se preciso), em um único `batch` no fim do modo:
+- `collection`: `data/equipe/atividades`
+- `doc_id`: `AAAA-MM-DD-<agente>-<n>` (ex.: `2026-12-08-insta-copywriter-1`)
+- `data`: `{data: "AAAA-MM-DD", agente: "<nome do agente, ex. insta-copywriter>", tarefa: "<o que fez, em até 80 caracteres>", status: "concluido" | "andamento" | "bloqueado", arquivo: "<caminho da entrega>"}`
+
+No modo `relatorio`, se o usuário passar números de posts que ainda não estão no painel, grave cada post em `data/equipe/metricas` com `{data, formato, titulo, alcance, curtidas, comentarios, salvamentos, compartilhamentos, seguidores}` (números como número). Nunca invente métricas.
+
 ## Ao terminar
 Responda ao usuário com: a pasta gerada, a tabela resumida dos posts, o que ele precisa fazer manualmente (gravar clipes, capturar prints, publicar e agendar) e os itens marcados com `[PREENCHER` ou ❌ na revisão.
 A equipe **não publica** no Instagram. A publicação é feita pelo usuário no app ou no Meta Business Suite.
